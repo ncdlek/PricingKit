@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { InAppProduct, Money } from '@/lib/google-play/types';
+import { moneyToNumber } from '@/lib/google-play/types';
 import type { RawAppleProduct, ProductsListResponse, ProductResponse } from '@/types/api';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -104,14 +105,46 @@ export function useUpdateProductPrices() {
       sku,
       prices,
       defaultPrice,
+      purchaseType,
+      baseTerritoryId,
     }: {
       sku: string;
       prices: Record<string, Money>;
       defaultPrice?: Money;
+      purchaseType?: string;
+      baseTerritoryId?: string;
     }) => {
-      const url = platform === 'apple'
+      let url = platform === 'apple'
         ? `/api/apple/products/${encodeURIComponent(sku)}`
         : `/api/products/${encodeURIComponent(sku)}`;
+
+      // Special case for Apple App Price (the app itself)
+      if (platform === 'apple' && purchaseType === 'PAID_APP') {
+        url = '/api/apple/app-price';
+        
+        // For Apple, we need to map territories back to price point IDs
+        // The API route handles this for IAPs, but we need to pass the right data
+        // For Paid App, we'll send territoryId and customerPrice, and the API will resolve
+        const manualPrices = Object.entries(prices).map(([territoryId, price]) => ({
+          territoryId,
+          customerPrice: moneyToNumber(price).toFixed(2), // Use moneyToNumber to get full price with decimals
+        }));
+
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            baseTerritoryId: baseTerritoryId || 'USA', 
+            manualPrices 
+          }),
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.error || 'Failed to update app price');
+        }
+        return response.json();
+      }
 
       const response = await fetch(url, {
         method: 'PATCH',
@@ -176,3 +209,4 @@ export function useDeleteRegionPrice() {
     },
   });
 }
+

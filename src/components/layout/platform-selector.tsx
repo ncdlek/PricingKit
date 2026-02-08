@@ -6,17 +6,7 @@ import { Plus, Check } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
 import { cn } from '@/lib/utils';
 import { ConnectPlatformModal } from './connect-platform-modal';
-import { switchPlatformRoute, type Platform } from '@/lib/utils/platform-routes';
-import { usePathname } from 'next/navigation';
-
-// Platform icons as SVG components
-function GooglePlayIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
-      <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
-    </svg>
-  );
-}
+import { type Platform } from '@/lib/utils/platform-routes';
 
 function AppleIcon({ className }: { className?: string }) {
   return (
@@ -99,58 +89,34 @@ interface PlatformSelectorProps {
 }
 
 export function PlatformSelector({ currentPlatform }: PlatformSelectorProps) {
-  const pathname = usePathname();
-  const isGoogleAuthenticated = useAuthStore(
-    (state) => state.isGoogleAuthenticated
-  );
   const isAppleAuthenticated = useAuthStore(
     (state) => state.isAppleAuthenticated
   );
-  const packageName = useAuthStore((state) => state.packageName);
   const bundleId = useAuthStore((state) => state.bundleId);
 
   const [connectModalOpen, setConnectModalOpen] = useState(false);
-  const [connectPlatform, setConnectPlatform] = useState<'google' | 'apple'>(
-    'google'
-  );
 
-  const handleConnect = (p: 'google' | 'apple') => {
-    setConnectPlatform(p);
+  const handleConnect = () => {
     setConnectModalOpen(true);
   };
-
-  // Generate navigation links that preserve the current route section
-  const googleHref = switchPlatformRoute(pathname, 'google');
-  const appleHref = switchPlatformRoute(pathname, 'apple');
 
   return (
     <>
       <div className="space-y-2">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider px-1">
-          Platforms
+          Platform
         </p>
 
         <div className="space-y-1.5">
-          <PlatformItem
-            id="google"
-            name="Google Play"
-            icon={GooglePlayIcon}
-            identifier={packageName}
-            isConnected={isGoogleAuthenticated}
-            isActive={currentPlatform === 'google'}
-            href={googleHref}
-            onConnect={() => handleConnect('google')}
-          />
-
           <PlatformItem
             id="apple"
             name="App Store"
             icon={AppleIcon}
             identifier={bundleId}
             isConnected={isAppleAuthenticated}
-            isActive={currentPlatform === 'apple'}
-            href={appleHref}
-            onConnect={() => handleConnect('apple')}
+            isActive={true}
+            href="/dashboard/apple"
+            onConnect={handleConnect}
           />
         </div>
       </div>
@@ -158,7 +124,7 @@ export function PlatformSelector({ currentPlatform }: PlatformSelectorProps) {
       <ConnectPlatformModal
         open={connectModalOpen}
         onOpenChange={setConnectModalOpen}
-        platform={connectPlatform}
+        platform="apple"
       />
     </>
   );

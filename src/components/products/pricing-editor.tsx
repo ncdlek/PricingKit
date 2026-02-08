@@ -46,6 +46,7 @@ import { BulkPricingModal } from './bulk-pricing-modal';
 
 interface PricingEditorProps {
   product: InAppProduct;
+  baseTerritoryId?: string;
 }
 
 interface PriceChange {
@@ -73,7 +74,7 @@ function appleToMoney(applePrice: { customerPrice: string; currency: string }): 
   };
 }
 
-export function PricingEditor({ product }: PricingEditorProps) {
+export function PricingEditor({ product, baseTerritoryId }: PricingEditorProps) {
   const platform = useAuthStore((state) => state.platform);
   const [pendingChanges, setPendingChanges] = useState<Map<string, PriceChange>>(
     new Map()
@@ -201,6 +202,8 @@ export function PricingEditor({ product }: PricingEditorProps) {
       await updateMutation.mutateAsync({
         sku: product.sku,
         prices,
+        purchaseType: product.purchaseType,
+        baseTerritoryId,
       });
       toast.success('Prices updated successfully');
       setPendingChanges(new Map());

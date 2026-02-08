@@ -35,7 +35,7 @@ export interface InAppProduct {
   packageName: string;
   sku: string;
   status: 'statusUnspecified' | 'active' | 'inactive';
-  purchaseType: 'purchaseType' | 'managedUser' | 'subscription';
+  purchaseType: 'purchaseType' | 'managedUser' | 'subscription' | 'PAID_APP';
   defaultPrice: Money;
   prices: Record<string, Money>;
   listings: Record<string, InAppProductListing>;

@@ -58,3 +58,10 @@ export {
   formatSubscriptionPeriod,
   type SubscriptionPricesResult,
 } from './subscriptions';
+
+// Re-export app price operations
+export {
+  getAppPrices,
+  updateAppPrices,
+  getAppPricePoints,
+} from './app-prices';

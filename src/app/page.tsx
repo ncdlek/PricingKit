@@ -37,8 +37,8 @@ export default function Home() {
                 <span className="text-primary">bad regional pricing</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-lg">
-                Apple and Google convert your USD price to local currencies using exchange rates alone.
-                PricingKit uses Purchasing Power Parity to set prices people can actually afford &mdash; across both the App Store and Google Play.
+                Apple converts your USD price to local currencies using exchange rates alone.
+                PricingKit uses Purchasing Power Parity to set prices people can actually afford &mdash; across the App Store.
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
@@ -60,7 +60,7 @@ export default function Home() {
               <div className="flex items-start gap-3">
                 <div className="flex items-center justify-center h-7 w-7 rounded-full bg-primary text-white text-sm font-medium shrink-0">1</div>
                 <div>
-                  <p className="font-medium">Connect your App Store or Google Play account</p>
+                  <p className="font-medium">Connect your App Store account</p>
                   <p className="text-sm text-muted-foreground">Upload your API credentials &mdash; they never leave your browser.</p>
                 </div>
               </div>
@@ -74,8 +74,8 @@ export default function Home() {
               <div className="flex items-start gap-3">
                 <div className="flex items-center justify-center h-7 w-7 rounded-full bg-primary text-white text-sm font-medium shrink-0">3</div>
                 <div>
-                  <p className="font-medium">Push to App Store Connect or Google Play Console</p>
-                  <p className="text-sm text-muted-foreground">Update all regions in one click, on either platform.</p>
+                  <p className="font-medium">Push to App Store Connect</p>
+                  <p className="text-sm text-muted-foreground">Update all regions in one click.</p>
                 </div>
               </div>
             </div>
@@ -149,7 +149,7 @@ export default function Home() {
               </div>
               <h3 className="font-semibold">175+ territories, zero strategy</h3>
               <p className="text-sm text-muted-foreground">
-                Manually researching and updating prices across 175+ App Store and Google Play territories is impractical. PricingKit automates the entire workflow for both platforms.
+                Manually researching and updating prices across 175+ App Store territories is impractical. PricingKit automates the entire workflow.
               </p>
             </div>
           </div>
@@ -186,31 +186,25 @@ export default function Home() {
               <AccordionItem value="subscribers">
                 <AccordionTrigger>Will this affect my existing subscribers?</AccordionTrigger>
                 <AccordionContent>
-                  No. On Apple, existing subscribers keep their current price until they cancel and re-subscribe, or until you opt in to Apple&apos;s price increase consent flow. On Google Play, existing subscribers are similarly grandfathered unless you configure a price change notification. New subscribers on both platforms will see the updated price.
+                  No. On Apple, existing subscribers keep their current price until they cancel and re-subscribe, or until you opt in to Apple&apos;s price increase consent flow. New subscribers will see the updated price.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="connect">
-                <AccordionTrigger>How does PricingKit connect to the App Store and Google Play?</AccordionTrigger>
+                <AccordionTrigger>How does PricingKit connect to the App Store?</AccordionTrigger>
                 <AccordionContent>
-                  For Apple, you provide an API key (.p8 file), Key ID, and Issuer ID from App Store Connect. For Google Play, you upload a service account JSON key. PricingKit uses these to authenticate directly with each platform&apos;s API. Your credentials are encrypted in a session cookie and never stored on any server.
+                  You provide an API key (.p8 file), Key ID, and Issuer ID from App Store Connect. PricingKit uses these to authenticate directly with Apple&apos;s API. Your credentials are encrypted in a session cookie and never stored on any server.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="currencies">
                 <AccordionTrigger>What currencies and countries are supported?</AccordionTrigger>
                 <AccordionContent>
-                  PricingKit supports all 175 App Store territories and Google Play&apos;s supported markets, covering their respective currencies. PPP adjustment data is available for most countries, with fallbacks to regional averages where individual country data isn&apos;t available.
+                  PricingKit supports all 175 App Store territories and their respective currencies. PPP adjustment data is available for most countries, with fallbacks to regional averages where individual country data isn&apos;t available.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="effectiveness">
                 <AccordionTrigger>Does localized pricing actually increase revenue?</AccordionTrigger>
                 <AccordionContent>
                   Yes, significantly. Publishers that adjust prices per country typically see <a href="https://wappier.com/localized-pricing-maximizing-iap-revenue/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">20&ndash;40% more revenue</a> outside the US, with some seeing far higher gains in specific regions. <a href="https://www.revenuecat.com/blog/growth/price-localization-for-apps/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">RevenueCat found</a> that apps using regional pricing can double subscriptions in markets like Latin America and triple paying users after adjusting prices to local purchasing power. The key insight is that lower, PPP-adjusted prices in emerging markets drive enough extra conversions to more than offset the lower price point.
-                </AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="google">
-                <AccordionTrigger>Does PricingKit work with Google Play?</AccordionTrigger>
-                <AccordionContent>
-                  Yes! PricingKit supports both Apple App Store and Google Play Store. You can connect one or both platforms and manage all your regional pricing from a single dashboard.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

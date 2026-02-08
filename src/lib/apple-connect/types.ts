@@ -327,7 +327,45 @@ export type AppleIncludedItem =
   | AppleSubscription
   | AppleSubscriptionPrice
   | AppleSubscriptionPricePoint
-  | AppleSubscriptionLocalization;
+  | AppleSubscriptionLocalization
+  | AppleAppPriceSchedule
+  | AppleAppPrice;
+
+// App Price Schedule (for Paid Apps)
+export interface AppleAppPriceSchedule {
+  id: string;
+  type: 'appPriceSchedules';
+  relationships?: {
+    app?: { data: { id: string; type: 'apps' } };
+    manualPrices?: { data: Array<{ id: string; type: 'appPrices' }> };
+    automaticPrices?: { data: Array<{ id: string; type: 'appPrices' }> };
+    baseTerritory?: { data: { id: string; type: 'territories' } };
+  };
+}
+
+// App Price (returned in manualPrices/automaticPrices)
+export interface AppleAppPrice {
+  id: string;
+  type: 'appPrices';
+  attributes: {
+    startDate?: string;
+  };
+  relationships?: {
+    appPricePoint?: { data: { id: string; type: 'appPricePoints' } };
+    territory?: { data: { id: string; type: 'territories' } };
+  };
+}
+
+// Dashboard types
+export interface AppleAppDashboardData {
+  id: string;
+  name: string;
+  bundleId: string;
+  appPrice?: {
+    baseTerritory: string;
+    prices: Record<string, AppleProductPrice>;
+  };
+}
 
 // API Response types
 export interface AppleApiResponse<T> {

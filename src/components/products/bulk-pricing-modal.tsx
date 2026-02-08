@@ -314,15 +314,21 @@ export function BulkPricingModal({
       return;
     }
 
-    const prices: Record<string, Money> = {};
+    // Start with ALL current prices to ensure unselected regions don't reset to "Automatic" on Apple
+    const prices: Record<string, Money> = { ...normalizedPrices };
+    
+    // Overlay the NEW calculated prices for selected regions
     previewPrices.forEach((calculated) => {
-      prices[calculated.regionCode] = calculated.price;
+      if (targetRegions.includes(calculated.regionCode)) {
+        prices[calculated.regionCode] = calculated.price;
+      }
     });
 
     try {
       const result = await updateMutation.mutateAsync({
         sku: product.sku,
         prices,
+        purchaseType: product.purchaseType,
       });
 
       // Check for skipped territories (partial update)
